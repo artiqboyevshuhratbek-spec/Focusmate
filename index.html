@@ -222,6 +222,19 @@
                   <circle cx="5.5" cy="10" r="2" />
                 </svg>
               </button>
+
+              <!-- Insights & Guide -->
+              <button
+                data-nav="Insights & Guide"
+                class="nav-btn flex items-center justify-center w-11 h-11 rounded-2xl text-white/85 hover:text-white hover:bg-white/15 transition-all"
+                title="Insights & Guide"
+              >
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18h6" />
+                  <path d="M10 22h4" />
+                  <path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z" />
+                </svg>
+              </button>
             </div>
 
             <!-- Logout Icon (Desktop bottom) -->
@@ -438,14 +451,15 @@
 
                 <!-- Weekly Productivity Analysis -->
                 <section class="bg-white rounded-[22px] p-5 shadow-card flex flex-col justify-between">
-                  <div class="flex items-center justify-between mb-3">
+                  <div class="flex items-center justify-between gap-2 mb-3">
                     <h3 class="text-[14px] font-bold text-slate-900">Weekly Productivity Analysis</h3>
+                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-brand-greenSoft text-emerald-800 shrink-0">2–4h goal</span>
                   </div>
 
                   <div class="relative pt-4 pb-1">
-                    <!-- 10h Dashed Reference Line -->
+                    <!-- 6h Ceiling & 4h Optimal Reference Line -->
                     <div class="absolute top-3 left-0 right-0 flex items-center gap-1.5 pointer-events-none">
-                      <span class="text-[10px] font-semibold text-indigo-400">10h</span>
+                      <span class="text-[10px] font-semibold text-indigo-400">6h</span>
                       <div class="flex-1 border-t border-dashed border-indigo-200"></div>
                     </div>
 
@@ -496,18 +510,24 @@
 
               <!-- 3. BLOCK LIST CARD -->
               <section class="bg-white rounded-[22px] p-5 shadow-card">
-                <div class="flex items-center justify-between mb-4">
-                  <h3 class="text-[14px] font-bold text-slate-900">Block List</h3>
-                  <button
-                    id="addBlockBtn"
-                    class="w-6 h-6 rounded-full bg-brand-greenSoft hover:bg-brand-green text-brand-green hover:text-white flex items-center justify-center transition-colors"
-                    title="Add distracting app to block list"
-                  >
-                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
-                      <line x1="12" y1="5" x2="12" y2="19" />
-                      <line x1="5" y1="12" x2="19" y2="12" />
-                    </svg>
-                  </button>
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <div>
+                    <h3 class="text-[14px] font-bold text-slate-900">Block List</h3>
+                    <p class="text-[11px] font-medium text-slate-400 mt-0.5">Target: keep social media &lt;1h/day</p>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span id="overviewSocialBadge" class="px-2.5 py-0.5 rounded-full bg-brand-greenSoft text-emerald-800 text-[10px] font-bold">40m / 60m</span>
+                    <button
+                      id="addBlockBtn"
+                      class="w-6 h-6 rounded-full bg-brand-greenSoft hover:bg-brand-green text-brand-green hover:text-white flex items-center justify-center transition-colors"
+                      title="Add distracting app to block list"
+                    >
+                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+                        <line x1="12" y1="5" x2="12" y2="19" />
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                      </svg>
+                    </button>
+                  </div>
                 </div>
 
                 <!-- Blocked App Tiles -->
@@ -684,6 +704,27 @@
               </section>
             </div>
 
+            <!-- BOTTOM FULL-WIDTH EVIDENCE-BASED ROUTINE SNAPSHOT -->
+            <section class="xl:col-span-12 bg-white rounded-[22px] p-4 sm:p-5 shadow-card">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-[14px] font-bold text-slate-900">Evidence-Based Daily Routine Targets</h3>
+                  <span class="px-2.5 py-0.5 rounded-full bg-orange-50 text-brand-orangeDark text-[10px] font-semibold">Suggestions to test</span>
+                </div>
+                <button
+                  id="overviewOpenGuideBtn"
+                  type="button"
+                  class="text-xs font-semibold text-brand-orange hover:text-brand-orangeDark flex items-center gap-1 transition-colors"
+                >
+                  <span>Checklist &amp; Research Guide</span>
+                  <span>&rarr;</span>
+                </button>
+              </div>
+              <div id="overviewRoutineGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <!-- Rendered dynamically via JS -->
+              </div>
+            </section>
+
           </div>
 
           <!-- PAGE 2: STUDY NOTES -->
@@ -828,34 +869,106 @@
             </div>
           </div>
 
-          <!-- PAGE 4: FOCUS FLOW (Habits + Ambient Sound Mixer) -->
+          <!-- PAGE 4: FOCUS FLOW (Routine Check-In + Habits + Ambient Sound Mixer) -->
           <div id="view-Focus Flow" class="page-view hidden grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 min-h-[540px]">
-            <!-- Daily Study Habits -->
-            <section class="lg:col-span-7 bg-white rounded-[22px] p-5 shadow-card flex flex-col gap-4">
-              <div class="flex items-center justify-between">
-                <div>
-                  <h3 class="text-sm font-bold text-slate-900">Daily Academic Habits</h3>
-                  <p class="text-[11px] text-slate-400 mt-0.5">Build consistency every day to keep your streak alive</p>
+            <!-- Left Stack: Daily Routine Check-In + Daily Academic Habits -->
+            <div class="lg:col-span-7 flex flex-col gap-4 sm:gap-5">
+              <!-- Evidence-Based Daily Routine Check-In -->
+              <section class="bg-white rounded-[22px] p-5 shadow-card">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+                  <div>
+                    <h3 class="text-sm font-bold text-slate-900">Daily Routine Check-In</h3>
+                    <p class="text-[11px] text-slate-400 mt-0.5">Track sleep, focused study, social media, and schedule alignment</p>
+                  </div>
+                  <span id="routineScoreBadge" class="px-3 py-1 rounded-full bg-brand-greenSoft text-emerald-800 text-xs font-bold">3/4 on target</span>
                 </div>
-                <span id="habitProgressBadge" class="px-3 py-1 rounded-full bg-brand-greenSoft text-emerald-800 text-xs font-bold">0/4</span>
-              </div>
 
-              <div id="habitsList" class="space-y-2.5 flex-1">
-                <!-- Rendered via JS -->
-              </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <!-- Sleep 6-8h -->
+                  <div class="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100">
+                    <div class="flex items-center justify-between mb-1.5">
+                      <span class="text-xs font-bold text-slate-900">Sleep (6–8h)</span>
+                      <span id="flowSleepBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-greenSoft text-emerald-800">7.5h • Optimal</span>
+                    </div>
+                    <input id="flowSleepSlider" type="range" min="3" max="11" step="0.5" value="7.5" class="w-full accent-[#57D16C] h-1.5 rounded-lg cursor-pointer" />
+                    <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+                      <span>3h</span><span class="text-emerald-600 font-semibold">6–8h target</span><span>11h</span>
+                    </div>
+                  </div>
 
-              <form id="addHabitForm" class="flex items-center gap-2 pt-2 border-t border-slate-100">
-                <input
-                  id="newHabitInput"
-                  type="text"
-                  placeholder="Add a new daily habit (e.g., Review 20 flashcards)..."
-                  class="flex-1 bg-slate-50 border border-slate-100 rounded-xl px-3 py-2 text-xs font-medium text-slate-700 focus:outline-none focus:border-orange-300"
-                />
-                <button type="submit" class="px-4 py-2 rounded-xl bg-brand-orange hover:bg-brand-orangeDark text-white text-xs font-semibold transition-colors">
-                  Add Habit
-                </button>
-              </form>
-            </section>
+                  <!-- Focused Study 2-4h -->
+                  <div class="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100">
+                    <div class="flex items-center justify-between mb-1.5">
+                      <span class="text-xs font-bold text-slate-900">Focused Study (2–4h)</span>
+                      <span id="flowStudyBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-greenSoft text-emerald-800">2.5h • Optimal</span>
+                    </div>
+                    <input id="flowStudySlider" type="range" min="0" max="8" step="0.5" value="2.5" class="w-full accent-[#F89659] h-1.5 rounded-lg cursor-pointer" />
+                    <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+                      <span>0h</span><span class="text-emerald-600 font-semibold">2–4h target</span><span>8h</span>
+                    </div>
+                  </div>
+
+                  <!-- Social Media <1h -->
+                  <div class="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100">
+                    <div class="flex items-center justify-between mb-1.5">
+                      <span class="text-xs font-bold text-slate-900">Social Media (&lt;1h)</span>
+                      <span id="flowSocialBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-greenSoft text-emerald-800">40m • On Track</span>
+                    </div>
+                    <input id="flowSocialSlider" type="range" min="0" max="240" step="5" value="40" class="w-full accent-[#F89659] h-1.5 rounded-lg cursor-pointer" />
+                    <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+                      <span>0m</span><span class="text-emerald-600 font-semibold">&lt;60m target</span><span>4h</span>
+                    </div>
+                  </div>
+
+                  <!-- Written Daily Schedule -->
+                  <div class="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100 flex flex-col justify-between">
+                    <div class="flex items-center justify-between">
+                      <div>
+                        <div class="text-xs font-bold text-slate-900">Written Daily Schedule</div>
+                        <p class="text-[10px] text-slate-500 mt-0.5">Reported <span data-placeholder="scheduleStressOutcome" class="font-semibold text-brand-orangeDark">[lower/similar]</span> stress</p>
+                      </div>
+                      <button
+                        id="flowScheduleToggle"
+                        type="button"
+                        role="switch"
+                        aria-checked="true"
+                        class="px-3 py-1.5 rounded-full text-[11px] font-bold bg-brand-greenSoft text-emerald-800 hover:opacity-90 transition-all shrink-0"
+                      >
+                        Following
+                      </button>
+                    </div>
+                    <p class="text-[10px] text-slate-400 mt-2">Syncs with Today's Tasks &amp; Habits</p>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Daily Study Habits -->
+              <section class="bg-white rounded-[22px] p-5 shadow-card flex-1 flex flex-col gap-4">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <h3 class="text-sm font-bold text-slate-900">Daily Academic Habits</h3>
+                    <p class="text-[11px] text-slate-400 mt-0.5">Build consistency every day to keep your streak alive</p>
+                  </div>
+                  <span id="habitProgressBadge" class="px-3 py-1 rounded-full bg-brand-greenSoft text-emerald-800 text-xs font-bold">0/4</span>
+                </div>
+
+                <div id="habitsList" class="space-y-2.5 flex-1">
+                  <!-- Rendered via JS -->
+                </div>
+
+                <form id="addHabitForm" class="flex items-center gap-2 pt-2 border-t border-slate-100">
+                  <input
+                    id="newHabitInput"
+                    type="text"
+                    placeholder="Add a new daily habit (e.g., Review 20 flashcards)..."
+                    class="flex-1 bg-slate-50 border border-slate-100 rounded-xl px-3 py-2 text-xs font-medium text-slate-700 focus:outline-none focus:border-orange-300"
+                  />
+                  <button type="submit" class="px-4 py-2 rounded-xl bg-brand-orange hover:bg-brand-orangeDark text-white text-xs font-semibold transition-colors">
+                    Add Habit
+                  </button>
+                </form>
+              </section>
+            </div>
 
             <!-- Ambient Soundscape Mixer (Web Audio API) -->
             <section class="lg:col-span-5 pomodoro-bg rounded-[22px] p-5 shadow-card flex flex-col justify-between gap-4">
@@ -968,6 +1081,349 @@
               </form>
             </section>
           </div>
+
+          <!-- PAGE 6: INSIGHTS & GUIDE (Evidence-Based Guidelines, Checklist, Conclusion & Appendix) -->
+          <div id="view-Insights & Guide" class="page-view hidden grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+
+            <!-- 1. Hero Header: Practical Application & Prototype Solution -->
+            <section class="lg:col-span-12 pomodoro-bg rounded-[22px] p-5 sm:p-6 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div class="max-w-2xl">
+                <div class="flex flex-wrap items-center gap-2 mb-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-white/80 text-amber-950 text-[10px] font-bold tracking-wide uppercase">SSE02 – Team 1</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-brand-greenSoft text-emerald-900 text-[10px] font-semibold">Smart Student Life Survey (Nov–Dec 2026)</span>
+                </div>
+                <h3 class="text-lg sm:text-xl font-bold text-slate-900">Practical Application &amp; Prototype Solution</h3>
+                <p class="mt-1 text-xs sm:text-[13px] text-slate-800/90 leading-relaxed">
+                  Evidence-based daily routine guidelines and a productivity optimization checklist for university students, supported by the FocusMate dashboard.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button
+                  id="openPlaceholdersBtn"
+                  type="button"
+                  class="px-4 py-2 rounded-full bg-white/95 hover:bg-white text-slate-900 text-xs font-semibold shadow-sm hover:shadow transition-all"
+                >
+                  Edit Placeholders
+                </button>
+                <button
+                  id="jumpToFocusFlowBtn"
+                  type="button"
+                  class="px-4 py-2 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold shadow-sm transition-all"
+                >
+                  Daily Check-In &rarr;
+                </button>
+              </div>
+            </section>
+
+            <!-- 2. Four Evidence-Based Daily Routine Guideline Cards -->
+            <section class="lg:col-span-12 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4" id="guidelineCardsGrid">
+              <!-- Sleep -->
+              <article class="bg-white rounded-[22px] p-4 sm:p-5 shadow-card flex flex-col justify-between gap-3">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-bold">Sleep • 6–8h</span>
+                    <span id="guideSleepStatus" class="px-2 py-0.5 rounded-full bg-brand-greenSoft text-emerald-800 text-[10px] font-bold">7.5h • Optimal</span>
+                  </div>
+                  <h4 class="text-sm font-bold text-slate-900">Sleep 6–8 Hours / Night</h4>
+                  <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">
+                    Aim for 6–8 hours per night (range associated with higher GPA / lower stress in our sample).
+                  </p>
+                </div>
+                <div class="text-[11px] font-semibold text-slate-600 pt-2 border-t border-slate-100 flex items-center justify-between">
+                  <span>Today's log</span>
+                  <span id="guideSleepReadout" class="text-slate-900">7.5h</span>
+                </div>
+              </article>
+
+              <!-- Study -->
+              <article class="bg-white rounded-[22px] p-4 sm:p-5 shadow-card flex flex-col justify-between gap-3">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-orange-50 text-brand-orangeDark text-[10px] font-bold">Study • 2–4h</span>
+                    <span id="guideStudyStatus" class="px-2 py-0.5 rounded-full bg-brand-greenSoft text-emerald-800 text-[10px] font-bold">2.5h • Optimal</span>
+                  </div>
+                  <h4 class="text-sm font-bold text-slate-900">Study 2–4 Hours / Day</h4>
+                  <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">
+                    Plan about 2–4 hours of focused study per day outside class using Pomodoro blocks.
+                  </p>
+                </div>
+                <div class="text-[11px] font-semibold text-slate-600 pt-2 border-t border-slate-100 flex items-center justify-between">
+                  <span>Focused today</span>
+                  <span id="guideStudyReadout" class="text-slate-900">2.5h</span>
+                </div>
+              </article>
+
+              <!-- Social Media -->
+              <article class="bg-white rounded-[22px] p-4 sm:p-5 shadow-card flex flex-col justify-between gap-3">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 text-[10px] font-bold">Social Media • &lt;1h</span>
+                    <span id="guideSocialStatus" class="px-2 py-0.5 rounded-full bg-brand-greenSoft text-emerald-800 text-[10px] font-bold">40m • Under 1h</span>
+                  </div>
+                  <h4 class="text-sm font-bold text-slate-900">Keep Social Media &lt; 1 Hour</h4>
+                  <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">
+                    Keep daily use below about 1 hour; use Focus Mood and the Block List to cut distractions.
+                  </p>
+                </div>
+                <div class="text-[11px] font-semibold text-slate-600 pt-2 border-t border-slate-100 flex items-center justify-between">
+                  <span>Daily log</span>
+                  <span id="guideSocialReadout" class="text-slate-900">40m</span>
+                </div>
+              </article>
+
+              <!-- Schedule -->
+              <article class="bg-white rounded-[22px] p-4 sm:p-5 shadow-card flex flex-col justify-between gap-3">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold">Schedule • Daily Plan</span>
+                    <span id="guideScheduleStatus" class="px-2 py-0.5 rounded-full bg-brand-greenSoft text-emerald-800 text-[10px] font-bold">Following</span>
+                  </div>
+                  <h4 class="text-sm font-bold text-slate-900">Follow a Written Schedule</h4>
+                  <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">
+                    Follow a written daily schedule (students with a schedule reported <span data-placeholder="scheduleStressOutcome" class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 font-semibold">[lower/similar]</span> stress).
+                  </p>
+                </div>
+                <div class="text-[11px] font-semibold text-slate-600 pt-2 border-t border-slate-100 flex items-center justify-between">
+                  <span>Plan status</span>
+                  <span id="guideScheduleReadout" class="text-slate-900">Active</span>
+                </div>
+              </article>
+            </section>
+
+            <!-- 3. Productivity Optimization Checklist (Left 7 cols) -->
+            <section class="lg:col-span-7 bg-white rounded-[22px] p-5 shadow-card flex flex-col gap-3.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-sm font-bold text-slate-900">Productivity Optimization Checklist</h3>
+                  <p class="text-[11px] text-slate-400 mt-0.5">Actionable daily steps aligned with the FocusMate workflow</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span id="checklistProgressBadge" class="px-2.5 py-1 rounded-full bg-brand-greenSoft text-emerald-800 text-[11px] font-bold">0/6</span>
+                  <button
+                    id="resetChecklistBtn"
+                    type="button"
+                    class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 text-[11px] font-semibold transition-colors"
+                  >
+                    Reset Day
+                  </button>
+                </div>
+              </div>
+
+              <!-- Progress Bar -->
+              <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+                <div id="checklistProgressBar" class="h-full bg-brand-green rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+
+              <div id="optimizationChecklist" class="space-y-2.5 flex-1 max-h-[360px] overflow-y-auto thin-scroll pr-1">
+                <!-- Rendered via JS -->
+              </div>
+
+              <form id="addChecklistForm" class="flex items-center gap-2 pt-2 border-t border-slate-100">
+                <input
+                  id="newChecklistInput"
+                  type="text"
+                  placeholder="Add custom checklist step (e.g., Turn phone to grayscale at 10 PM)..."
+                  class="flex-1 bg-slate-50 border border-slate-100 rounded-xl px-3 py-2 text-xs font-medium text-slate-700 focus:outline-none focus:border-orange-300"
+                />
+                <button type="submit" class="px-4 py-2 rounded-xl bg-brand-orange hover:bg-brand-orangeDark text-white text-xs font-semibold transition-colors shrink-0">
+                  Add Step
+                </button>
+              </form>
+            </section>
+
+            <!-- 4. Expected Impact & Peer Feedback Integration (Right 5 cols) -->
+            <div class="lg:col-span-5 flex flex-col gap-4 sm:gap-5">
+              <!-- Expected Impact -->
+              <section class="bg-white rounded-[22px] p-5 shadow-card flex flex-col gap-3">
+                <h3 class="text-sm font-bold text-slate-900">Expected Impact</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Students can recognize hidden productivity bottlenecks and are encouraged to build healthier sleep and study schedules. The dashboard gives an evidence-backed visual tool to support sustainable academic habits.
+                </p>
+                <div class="p-3 rounded-2xl bg-amber-50/80 border border-amber-100 text-[11px] text-amber-900 leading-relaxed">
+                  <strong class="font-bold">Important caveat:</strong> Because results are associations from a convenience sample, these guidelines are suggestions to test, not guaranteed outcomes.
+                </div>
+              </section>
+
+              <!-- Knowledge Sharing & Peer Feedback Integration -->
+              <section class="bg-white rounded-[22px] p-5 shadow-card flex-1 flex flex-col justify-between gap-3">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <h3 class="text-sm font-bold text-slate-900">Knowledge Sharing &amp; Peer Feedback</h3>
+                    <button type="button" class="edit-placeholder-trigger text-[11px] font-semibold text-brand-orange hover:underline">Edit</button>
+                  </div>
+                  <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                    The project was presented in class and all data-cleaning and statistical decisions were explained transparently.
+                  </p>
+                  <div class="p-3 rounded-2xl bg-slate-50 border border-dashed border-orange-200 text-xs text-slate-700 leading-relaxed">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-brand-orangeDark mb-1">Peer-Review Integration</div>
+                    <p data-placeholder="peerFeedbackSummary">[Summarize peer-review feedback and how it was incorporated.]</p>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <!-- 5. Conclusion, Limitations & Future Work -->
+            <section class="lg:col-span-12 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+              <!-- Key Takeaways -->
+              <article class="lg:col-span-4 bg-white rounded-[22px] p-5 shadow-card flex flex-col gap-3">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="text-sm font-bold text-slate-900">Key Takeaways</h3>
+                  <button type="button" class="edit-placeholder-trigger text-[11px] font-semibold text-brand-orange hover:underline">Edit</button>
+                </div>
+                <ul class="space-y-2.5 text-xs text-slate-700">
+                  <li class="p-3 rounded-2xl bg-slate-50 border border-dashed border-orange-200">
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Sleep / Study &amp; GPA</span>
+                    <span data-placeholder="takeaway1">[Main finding 1 on sleep/study and GPA.]</span>
+                  </li>
+                  <li class="p-3 rounded-2xl bg-slate-50 border border-dashed border-orange-200">
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Social Media / Schedule &amp; Stress</span>
+                    <span data-placeholder="takeaway2">[Main finding 2 on social media/schedule and stress.]</span>
+                  </li>
+                  <li class="p-3 rounded-2xl bg-slate-50 border border-dashed border-orange-200">
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Practical Recommendation</span>
+                    <span data-placeholder="takeaway3">[Main practical recommendation.]</span>
+                  </li>
+                </ul>
+              </article>
+
+              <!-- Limitations -->
+              <article class="lg:col-span-4 bg-white rounded-[22px] p-5 shadow-card flex flex-col gap-3">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="text-sm font-bold text-slate-900">Study Limitations</h3>
+                  <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-bold">
+                    n = <span data-placeholder="sampleSizeN">[N]</span>
+                  </span>
+                </div>
+                <ul class="space-y-2 text-xs text-slate-600 leading-relaxed">
+                  <li class="flex items-start gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand-orange mt-1.5 shrink-0"></span>
+                    <span><strong class="text-slate-800">Self-reported data:</strong> May involve recall bias and estimation error.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand-orange mt-1.5 shrink-0"></span>
+                    <span><strong class="text-slate-800">Convenience sampling &amp; size:</strong> May not represent all students; sample size (<span data-placeholder="sampleSizeN" class="font-semibold text-brand-orangeDark">[N]</span>) limits statistical power and advanced models.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand-orange mt-1.5 shrink-0"></span>
+                    <span><strong class="text-slate-800">Association ≠ causation:</strong> Confounding factors (e.g., workload, major, year of study) were not controlled.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand-orange mt-1.5 shrink-0"></span>
+                    <span><strong class="text-slate-800">Anonymity:</strong> Responses are anonymous and cannot be verified.</span>
+                  </li>
+                </ul>
+                <div class="mt-auto p-3 rounded-2xl bg-brand-greenSoft/60 border border-emerald-100 text-[11px] text-emerald-900 leading-relaxed">
+                  <strong class="font-bold">Mitigation:</strong> Clear question benchmarks and distribution across faculties.
+                </div>
+              </article>
+
+              <!-- Future Improvements -->
+              <article class="lg:col-span-4 bg-white rounded-[22px] p-5 shadow-card flex flex-col gap-3">
+                <h3 class="text-sm font-bold text-slate-900">Future Improvements</h3>
+                <ul class="space-y-2 text-xs text-slate-600 leading-relaxed">
+                  <li class="flex items-start gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand-green mt-1.5 shrink-0"></span>
+                    <span>Collect a larger, more representative sample across universities and academic years.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand-green mt-1.5 shrink-0"></span>
+                    <span>Complement self-reports with objective data (phone screen-time logs, sleep trackers).</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand-green mt-1.5 shrink-0"></span>
+                    <span>Run longitudinal follow-up surveys over time.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand-green mt-1.5 shrink-0"></span>
+                    <span>Use regression analysis to control for confounding variables.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand-green mt-1.5 shrink-0"></span>
+                    <span>Add machine-learning models when the sample size supports them.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand-green mt-1.5 shrink-0"></span>
+                    <span>Publish the FocusMate dashboard for live student use.</span>
+                  </li>
+                </ul>
+              </article>
+            </section>
+
+            <!-- 6. References & Appendix -->
+            <section class="lg:col-span-12 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+              <!-- References & Links (Left 5 cols) -->
+              <article class="lg:col-span-5 bg-white rounded-[22px] p-5 shadow-card flex flex-col gap-4">
+                <h3 class="text-sm font-bold text-slate-900">References &amp; Project Links</h3>
+
+                <div class="space-y-3 text-xs">
+                  <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Primary Dataset</div>
+                    <p class="font-semibold text-slate-800">Smart Student Life Survey, SSE02 – Team 1</p>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Google Forms (Nov–Dec 2026)</p>
+                    <a
+                      href="https://docs.google.com/forms/d/e/1FAIpQLSfIe7CKaGaSv-ZmyAvPtvW5ZUhhMoSOTLnldln0IjhTdoMdLA/viewform"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1 mt-2 text-[11px] font-semibold text-brand-orange hover:underline"
+                    >
+                      Open Appendix A: Survey Form &nearr;
+                    </a>
+                  </div>
+
+                  <div>
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Software &amp; Stack</div>
+                    <div class="flex flex-wrap gap-1.5">
+                      <span class="px-2.5 py-1 rounded-full bg-orange-50 text-brand-orangeDark text-[11px] font-semibold">Python</span>
+                      <span class="px-2.5 py-1 rounded-full bg-orange-50 text-brand-orangeDark text-[11px] font-semibold">pandas</span>
+                      <span class="px-2.5 py-1 rounded-full bg-orange-50 text-brand-orangeDark text-[11px] font-semibold">matplotlib</span>
+                      <span class="px-2.5 py-1 rounded-full bg-orange-50 text-brand-orangeDark text-[11px] font-semibold">seaborn</span>
+                      <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-[11px] font-semibold">Jupyter Notebook</span>
+                      <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-[11px] font-semibold">Google Forms</span>
+                      <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-[11px] font-semibold">Google Colab</span>
+                    </div>
+                  </div>
+
+                  <div class="p-3.5 rounded-2xl bg-slate-50 border border-dashed border-orange-200 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">GitHub Repository</div>
+                      <div id="githubRepoSlot" class="text-xs font-semibold text-slate-700 truncate mt-0.5">[URL]</div>
+                    </div>
+                    <button type="button" class="edit-placeholder-trigger text-[11px] font-semibold text-brand-orange hover:underline shrink-0">Edit</button>
+                  </div>
+
+                  <div class="p-3.5 rounded-2xl bg-slate-50 border border-dashed border-orange-200 flex items-start justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Appendix C — Charts &amp; Code Snippets</div>
+                      <p data-placeholder="supplementaryNote" class="text-xs text-slate-700 mt-0.5 break-words">[attach]</p>
+                    </div>
+                    <button type="button" class="edit-placeholder-trigger text-[11px] font-semibold text-brand-orange hover:underline shrink-0">Edit</button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Appendix B: Questionnaire Q1-Q17 (Right 7 cols) -->
+              <article class="lg:col-span-7 bg-white rounded-[22px] p-5 shadow-card flex flex-col gap-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h3 class="text-sm font-bold text-slate-900">Appendix B — Survey Questionnaire (Q1–Q17)</h3>
+                    <p class="text-[11px] text-slate-400 mt-0.5">Complete list of survey items and response scales</p>
+                  </div>
+                  <input
+                    id="questionnaireSearchInput"
+                    type="text"
+                    placeholder="Filter Q1–Q17..."
+                    class="w-44 bg-slate-50 border border-slate-100 rounded-xl px-3 py-1.5 text-xs font-medium text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-orange-300"
+                  />
+                </div>
+
+                <div id="questionnaireList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[320px] overflow-y-auto thin-scroll pr-1">
+                  <!-- Rendered via JS -->
+                </div>
+              </article>
+            </section>
+
+          </div>
         </div>
       </div>
     </main>
@@ -1049,6 +1505,80 @@
     </div>
   </div>
 
+  <!-- MODAL: Edit Report Placeholders -->
+  <div id="placeholdersModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/35 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-[26px] shadow-2xl max-w-lg w-full p-5 sm:p-6 border border-orange-100 max-h-[90vh] overflow-y-auto thin-scroll">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <h4 class="text-base font-bold text-slate-900">Edit Report Placeholders</h4>
+          <p class="text-[11px] text-slate-400">Fill in your survey stats, takeaways, peer feedback, and links anytime</p>
+        </div>
+        <button id="closePlaceholdersModal" type="button" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center text-base leading-none">&times;</button>
+      </div>
+
+      <form id="placeholdersForm" class="space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="phSampleSizeN" class="block text-[11px] font-semibold text-slate-500 mb-1">Sample Size (N)</label>
+            <input id="phSampleSizeN" type="text" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium text-slate-800 focus:outline-none focus:border-brand-orange" />
+          </div>
+          <div>
+            <label for="phScheduleStressOutcome" class="block text-[11px] font-semibold text-slate-500 mb-1">Schedule Stress Outcome</label>
+            <select id="phScheduleStressOutcome" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium text-slate-800 focus:outline-none focus:border-brand-orange">
+              <option value="[lower/similar]">[lower/similar]</option>
+              <option value="lower">lower</option>
+              <option value="similar">similar</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="phPeerFeedback" class="block text-[11px] font-semibold text-slate-500 mb-1">Peer-Review Feedback &amp; Incorporation</label>
+          <textarea id="phPeerFeedback" rows="2" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium text-slate-800 focus:outline-none focus:border-brand-orange"></textarea>
+        </div>
+
+        <div>
+          <label for="phTakeaway1" class="block text-[11px] font-semibold text-slate-500 mb-1">Key Takeaway 1 (Sleep/Study &amp; GPA)</label>
+          <input id="phTakeaway1" type="text" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium text-slate-800 focus:outline-none focus:border-brand-orange" />
+        </div>
+
+        <div>
+          <label for="phTakeaway2" class="block text-[11px] font-semibold text-slate-500 mb-1">Key Takeaway 2 (Social Media/Schedule &amp; Stress)</label>
+          <input id="phTakeaway2" type="text" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium text-slate-800 focus:outline-none focus:border-brand-orange" />
+        </div>
+
+        <div>
+          <label for="phTakeaway3" class="block text-[11px] font-semibold text-slate-500 mb-1">Key Takeaway 3 (Practical Recommendation)</label>
+          <input id="phTakeaway3" type="text" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium text-slate-800 focus:outline-none focus:border-brand-orange" />
+        </div>
+
+        <div>
+          <label for="phGithubUrl" class="block text-[11px] font-semibold text-slate-500 mb-1">GitHub Repository URL</label>
+          <input id="phGithubUrl" type="text" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium text-slate-800 focus:outline-none focus:border-brand-orange" />
+        </div>
+
+        <div>
+          <label for="phSupplementary" class="block text-[11px] font-semibold text-slate-500 mb-1">Appendix C — Charts &amp; Code Snippets Note</label>
+          <textarea id="phSupplementary" rows="2" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium text-slate-800 focus:outline-none focus:border-brand-orange"></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+          <button id="resetPlaceholdersBtn" type="button" class="px-3.5 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold transition-colors">
+            Reset Defaults
+          </button>
+          <div class="flex items-center gap-2">
+            <button id="cancelPlaceholdersBtn" type="button" class="px-4 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors">
+              Cancel
+            </button>
+            <button type="submit" class="px-5 py-2 rounded-full bg-brand-orange hover:bg-brand-orangeDark text-white text-xs font-semibold shadow-sm transition-colors">
+              Save
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- TOAST NOTIFICATION (Replaces alert() cleanly) -->
   <div
     id="toast"
@@ -1062,11 +1592,42 @@
     /**
      * FocusMate Interactive Dashboard Script
      * Full multi-account support, persistent localStorage state,
-     * 5 interactive pages (Overview, Study Notes, Task Board, Focus Flow, Study Buddies),
-     * Web Audio ambient soundscapes, and synced Pomodoro + Task widgets.
+     * 6 interactive pages (Overview, Study Notes, Task Board, Focus Flow, Study Buddies, Insights & Guide),
+     * evidence-based daily routine guidelines, optimization checklist, and synced Pomodoro + Task widgets.
      */
     document.addEventListener('DOMContentLoaded', () => {
-      const STORAGE_KEY = 'focusmate_app_v2';
+      const STORAGE_KEY = 'focusmate_app_v3';
+
+      const DEFAULT_REPORT_PLACEHOLDERS = {
+        scheduleStressOutcome: '[lower/similar]',
+        peerFeedbackSummary: '[Summarize peer-review feedback and how it was incorporated.]',
+        takeaway1: '[Main finding 1 on sleep/study and GPA.]',
+        takeaway2: '[Main finding 2 on social media/schedule and stress.]',
+        takeaway3: '[Main practical recommendation.]',
+        sampleSizeN: '[N]',
+        githubUrl: '[URL]',
+        supplementaryNote: '[attach]',
+      };
+
+      const QUESTIONNAIRE_ITEMS = [
+        { code: 'Q1', question: 'Year of study', scale: 'Academic year' },
+        { code: 'Q2', question: 'Field of study', scale: 'Open text' },
+        { code: 'Q3', question: 'Study hours per day outside class', scale: '1–2, 3–4, 5–6 h' },
+        { code: 'Q4', question: 'How often you follow a study schedule', scale: 'Always / Often / Sometimes / Rarely / Never' },
+        { code: 'Q5', question: 'How often you postpone assignments', scale: 'Always / Often / Sometimes / Rarely / Never' },
+        { code: 'Q6', question: 'Class hours per day', scale: '<2, 2–4, 5–6, >6 h' },
+        { code: 'Q7', question: 'Sleep per night', scale: '<4, 4–5, 6–7, 8–9, >9 h' },
+        { code: 'Q8', question: 'Sleep quality', scale: '1–5 scale' },
+        { code: 'Q9', question: 'Social media per day', scale: '<1, 1–2, 3–4, 5–6 h, Other' },
+        { code: 'Q10', question: 'Exercise frequency', scale: 'Every day … Never' },
+        { code: 'Q11', question: 'Current stress level', scale: '1–10 scale' },
+        { code: 'Q12', question: 'How often academic responsibilities cause stress', scale: 'Always … Never' },
+        { code: 'Q13', question: 'GPA range', scale: '<2.0, 2.0–2.49, 2.5–2.99, 3.0–3.49, 3.5–4.0, Prefer not to say' },
+        { code: 'Q14', question: 'Satisfaction with academic performance', scale: '1–5 scale' },
+        { code: 'Q15', question: 'Biggest challenge to productivity', scale: 'Productivity bottleneck' },
+        { code: 'Q16', question: 'What would help become more productive', scale: 'Improvement need' },
+        { code: 'Q17', question: 'Do daily habits affect academic performance', scale: 'Yes / No / Maybe' },
+      ];
 
       const AVATAR_THEMES = [
         { id: 'gold', bg: '#F7C948', hair: '#2A1F1D', shirt: '#1E293B' },
@@ -1075,6 +1636,17 @@
         { id: 'sky', bg: '#60A5FA', hair: '#451A03', shirt: '#1E3A8A' },
         { id: 'lavender', bg: '#C084FC', hair: '#27272A', shirt: '#4C1D95' },
       ];
+
+      function createDefaultChecklist() {
+        return [
+          { id: 'c1', pillar: 'Sleep', title: 'Protect a 6–8 hour sleep window tonight', detail: 'Range associated with higher GPA and lower stress in our sample.', done: true },
+          { id: 'c2', pillar: 'Study', title: 'Plan 2–4 hours of focused study outside class', detail: 'Use Pomodoro sessions without overloading past 4h/day.', done: false },
+          { id: 'c3', pillar: 'Social Media', title: 'Keep daily social media use below 1 hour', detail: 'Enable Focus Mood and Block List apps during deep work.', done: true },
+          { id: 'c4', pillar: 'Schedule', title: 'Follow a written daily study schedule', detail: 'Time-block top tasks in Today\'s Tasks before studying.', done: true },
+          { id: 'c5', pillar: 'Anti-Procrastination', title: 'Start 1 assignment early to avoid postponement', detail: 'Break coursework into steps on Task Board (Survey Q5).', done: false },
+          { id: 'c6', pillar: 'Bottleneck Audit', title: 'Review weekly focus bars & routine check-in', detail: 'Recognize sleep, screen-time, or workload bottlenecks early.', done: false },
+        ];
+      }
 
       // ==========================================
       // 1. DEFAULT DATA & PERSISTENT STATE
@@ -1114,22 +1686,39 @@
             }
           ],
           habits: [
-            { id: 'h1', title: '2 Hours of Deep Focus', streak: 6, done: true },
-            { id: 'h2', title: 'Review Today\'s Lecture Notes', streak: 4, done: false },
-            { id: 'h3', title: 'Zero Social Media During Pomodoro', streak: 9, done: false },
-            { id: 'h4', title: 'Plan Tomorrow\'s Top 3 Tasks', streak: 3, done: false },
+            { id: 'h1', title: 'Aim for 6–8 hours sleep per night', tag: 'Sleep • 6–8h', streak: 6, done: true },
+            { id: 'h2', title: 'Complete 2–4 hours focused study', tag: 'Study • 2–4h', streak: 4, done: false },
+            { id: 'h3', title: 'Keep social media below 1 hour', tag: 'Social • <1h', streak: 9, done: true },
+            { id: 'h4', title: 'Follow a written daily schedule', tag: 'Schedule • Plan', streak: 5, done: true },
           ],
+          routineLog: {
+            sleepHours: 7.5,
+            studyHours: 2.5,
+            socialMediaMins: 40,
+            writtenSchedule: true,
+          },
+          checklist: createDefaultChecklist(),
           weeklyHours: [
-            { day: 'S', hours: 6.8 },
-            { day: 'S', hours: 4.6 },
-            { day: 'M', hours: 9.2 },
-            { day: 'Tu', hours: 5.7 },
-            { day: 'W', hours: 8.1 },
-            { day: 'Th', hours: 9.8 },
-            { day: 'F', hours: 2.9 },
+            { day: 'S', hours: 2.5 },
+            { day: 'S', hours: 1.8 },
+            { day: 'M', hours: 3.4 },
+            { day: 'Tu', hours: 2.8 },
+            { day: 'W', hours: 3.9 },
+            { day: 'Th', hours: 3.2 },
+            { day: 'F', hours: 2.5 },
           ],
           blockedApps: ['telegram', 'instagram', 'x'],
         };
+      }
+
+      function normalizeAccount(acc) {
+        if (!acc.routineLog) {
+          acc.routineLog = { sleepHours: 7.5, studyHours: 2.5, socialMediaMins: 40, writtenSchedule: true };
+        }
+        if (!Array.isArray(acc.checklist) || acc.checklist.length === 0) {
+          acc.checklist = createDefaultChecklist();
+        }
+        return acc;
       }
 
       function loadAppState() {
@@ -1138,6 +1727,8 @@
           if (saved) {
             const parsed = JSON.parse(saved);
             if (parsed && Array.isArray(parsed.accounts) && parsed.accounts.length > 0) {
+              parsed.accounts = parsed.accounts.map(normalizeAccount);
+              parsed.reportPlaceholders = Object.assign({}, DEFAULT_REPORT_PLACEHOLDERS, parsed.reportPlaceholders || {});
               return parsed;
             }
           }
@@ -1150,11 +1741,18 @@
           { id: 101, title: 'Build Web App Prototype', category: 'Study', time: '10:00 AM', priority: 'High', done: false },
           { id: 102, title: 'Algorithms Problem Set', category: 'Study', time: '3:00 PM', priority: 'High', done: true },
         ];
+        alex.routineLog = {
+          sleepHours: 5.5,
+          studyHours: 3.5,
+          socialMediaMins: 75,
+          writtenSchedule: false,
+        };
         return {
           currentAccountId: taly.id,
           accounts: [taly, alex],
           focusMood: true,
           selectedDay: 17,
+          reportPlaceholders: Object.assign({}, DEFAULT_REPORT_PLACEHOLDERS),
           notifications: [
             { id: 1, text: 'You have 3 tasks scheduled for today.', time: 'Just now' },
             { id: 2, text: 'Maya cheered your study streak! 👏', time: '12m ago' },
@@ -1464,18 +2062,28 @@
         const container = document.getElementById('weeklyBars');
         container.innerHTML = '';
         const acc = getAccount();
+        const MAX_HOURS = 6;
 
         acc.weeklyHours.forEach((item) => {
-          const pct = Math.min(100, Math.round((item.hours / 10) * 100));
+          const pct = Math.min(100, Math.round((item.hours / MAX_HOURS) * 100));
+          const inGoal = item.hours >= 2 && item.hours <= 4;
+          const barColor = inGoal
+            ? 'bg-brand-green group-hover:bg-emerald-500'
+            : (item.hours < 2 ? 'bg-amber-400 group-hover:bg-amber-500' : 'bg-brand-orange group-hover:bg-brand-orangeDark');
+          const statusNote = inGoal ? 'Inside 2–4h goal' : (item.hours < 2 ? 'Below 2h goal' : 'Above 4h — watch burnout');
+
           const col = document.createElement('div');
           col.className = 'flex flex-col items-center gap-2 group cursor-pointer';
-          col.title = `${item.day}: ${item.hours.toFixed(1)}h focused`;
+          col.title = `${item.day}: ${item.hours.toFixed(1)}h focused (${statusNote})`;
           col.innerHTML = `
             <div class="w-2.5 sm:w-3 h-[84px] bg-[#EEF1F7] rounded-full flex items-end overflow-hidden relative">
-              <div class="w-full bg-brand-green group-hover:bg-emerald-500 rounded-full transition-all duration-500" style="height: ${pct}%"></div>
+              <div class="w-full ${barColor} rounded-full transition-all duration-500" style="height: ${pct}%"></div>
             </div>
             <span class="text-[11px] font-medium text-slate-500 group-hover:text-slate-900">${item.day}</span>
           `;
+          col.addEventListener('click', () => {
+            showToast(`${item.day}: ${item.hours.toFixed(1)}h focused (${statusNote})`);
+          });
           container.appendChild(col);
         });
       }
@@ -1733,12 +2341,14 @@
             clearInterval(p.intervalId);
             p.running = false;
             playCompletionChime();
-            // Log completed focus time to Friday's weekly bar
+            // Log completed focus time to Friday's weekly bar and daily study tracker
             const acc = getAccount();
             const addedHours = p.totalSeconds / 3600;
-            acc.weeklyHours[6].hours = Math.min(10, acc.weeklyHours[6].hours + addedHours);
+            acc.weeklyHours[6].hours = Math.min(6, acc.weeklyHours[6].hours + addedHours);
+            acc.routineLog.studyHours = Math.min(8, Math.round((acc.routineLog.studyHours + addedHours) * 10) / 10);
             saveAppState();
             renderWeeklyBars();
+            renderRoutineWidgets();
             const msg = `Pomodoro complete for ${ui.subjects[ui.subjectIdx]}!`;
             showToast(msg);
             addNotification(msg);
@@ -2003,7 +2613,10 @@
               }">
                 ${habit.done ? '<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
               </button>
-              <span class="text-xs sm:text-[13px] font-semibold truncate ${habit.done ? 'text-emerald-900 line-through' : 'text-slate-800'}">${escapeHtml(habit.title)}</span>
+              <div class="min-w-0 flex items-center gap-2">
+                <span class="text-xs sm:text-[13px] font-semibold truncate ${habit.done ? 'text-emerald-900 line-through' : 'text-slate-800'}">${escapeHtml(habit.title)}</span>
+                ${habit.tag ? `<span class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-white text-[10px] font-semibold text-slate-500 border border-slate-100 shrink-0">${escapeHtml(habit.tag)}</span>` : ''}
+              </div>
             </div>
             <div class="flex items-center gap-2 shrink-0">
               <span class="px-2.5 py-1 rounded-full bg-white text-[11px] font-bold text-brand-orange shadow-2xs">🔥 ${habit.streak}d</span>
@@ -2235,6 +2848,365 @@
       });
 
       // ==========================================
+      // 9.5 ROUTINE TARGETS, CHECKLIST, PLACEHOLDERS & QUESTIONNAIRE
+      // ==========================================
+      function evaluateRoutine(log) {
+        const sleepOk = log.sleepHours >= 6 && log.sleepHours <= 8;
+        const studyOk = log.studyHours >= 2 && log.studyHours <= 4;
+        const socialOk = log.socialMediaMins < 60;
+        const scheduleOk = Boolean(log.writtenSchedule);
+        const score = [sleepOk, studyOk, socialOk, scheduleOk].filter(Boolean).length;
+        const fmt = (n) => Number(n).toFixed(1).replace(/\.0$/, '');
+        return {
+          score,
+          sleep: {
+            ok: sleepOk,
+            value: `${fmt(log.sleepHours)}h`,
+            status: sleepOk ? 'Optimal (6–8h)' : (log.sleepHours < 6 ? 'Low (<6h)' : 'High (>8h)'),
+            shortBadge: `${fmt(log.sleepHours)}h • ${sleepOk ? 'Optimal' : 'Adjust'}`,
+          },
+          study: {
+            ok: studyOk,
+            value: `${fmt(log.studyHours)}h`,
+            status: studyOk ? 'Optimal (2–4h)' : (log.studyHours < 2 ? 'Low (<2h)' : 'Heavy (>4h)'),
+            shortBadge: `${fmt(log.studyHours)}h • ${studyOk ? 'Optimal' : 'Adjust'}`,
+          },
+          social: {
+            ok: socialOk,
+            value: `${Math.round(log.socialMediaMins)}m`,
+            status: socialOk ? 'Under 1h' : 'Over 1h limit',
+            shortBadge: `${Math.round(log.socialMediaMins)}m • ${socialOk ? 'Under 1h' : 'Over 1h'}`,
+          },
+          schedule: {
+            ok: scheduleOk,
+            value: scheduleOk ? 'Active' : 'Not Set',
+            status: scheduleOk ? 'Following' : 'Off Plan',
+            shortBadge: scheduleOk ? 'Following' : 'Not Set',
+          }
+        };
+      }
+
+      function badgeToneClass(ok) {
+        return ok ? 'bg-brand-greenSoft text-emerald-800' : 'bg-amber-50 text-amber-800';
+      }
+
+      function setStatusBadge(elId, text, ok) {
+        const el = document.getElementById(elId);
+        if (!el) return;
+        el.textContent = text;
+        el.className = `px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeToneClass(ok)}`;
+      }
+
+      function adjustRoutine(key, delta) {
+        const log = getAccount().routineLog;
+        if (key === 'sleep') {
+          log.sleepHours = Math.max(3, Math.min(11, Math.round((log.sleepHours + delta) * 2) / 2));
+        } else if (key === 'study') {
+          log.studyHours = Math.max(0, Math.min(8, Math.round((log.studyHours + delta) * 2) / 2));
+        } else if (key === 'social') {
+          log.socialMediaMins = Math.max(0, Math.min(240, Math.round(log.socialMediaMins + delta)));
+        } else if (key === 'schedule') {
+          log.writtenSchedule = !log.writtenSchedule;
+        }
+        saveAppState();
+        renderRoutineWidgets();
+      }
+
+      function renderRoutineWidgets() {
+        const acc = getAccount();
+        const log = acc.routineLog;
+        const evalRes = evaluateRoutine(log);
+
+        // Overview Block List badge
+        const socialBadge = document.getElementById('overviewSocialBadge');
+        if (socialBadge) {
+          socialBadge.textContent = `${Math.round(log.socialMediaMins)}m / <1h`;
+          socialBadge.className = `px-2.5 py-0.5 rounded-full text-[10px] font-bold ${badgeToneClass(evalRes.social.ok)}`;
+        }
+
+        // Overview 4-Pillar Grid
+        const grid = document.getElementById('overviewRoutineGrid');
+        if (grid) {
+          const cards = [
+            { key: 'sleep', title: 'Sleep', target: 'Target: 6–8h / night', info: evalRes.sleep, dec: -0.5, inc: 0.5 },
+            { key: 'study', title: 'Focused Study', target: 'Target: 2–4h / day', info: evalRes.study, dec: -0.5, inc: 0.5 },
+            { key: 'social', title: 'Social Media', target: 'Target: <1h / day', info: evalRes.social, dec: -10, inc: 10 },
+          ];
+
+          grid.innerHTML = cards.map(c => `
+            <div class="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100 flex flex-col justify-between gap-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="text-xs font-bold text-slate-900">${c.title}</div>
+                  <div class="text-[10px] text-slate-400">${c.target}</div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${badgeToneClass(c.info.ok)}">${c.info.status}</span>
+              </div>
+              <div class="flex items-center justify-between pt-1">
+                <span class="text-sm font-bold text-slate-900 tabular-nums">${c.info.value}</span>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-routine-step="${c.key}" data-delta="${c.dec}" class="w-6 h-6 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center">−</button>
+                  <button type="button" data-routine-step="${c.key}" data-delta="${c.inc}" class="w-6 h-6 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center">+</button>
+                </div>
+              </div>
+            </div>
+          `).join('') + `
+            <div class="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100 flex flex-col justify-between gap-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="text-xs font-bold text-slate-900">Written Schedule</div>
+                  <div class="text-[10px] text-slate-400">Target: daily written plan</div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${badgeToneClass(evalRes.schedule.ok)}">${evalRes.schedule.shortBadge}</span>
+              </div>
+              <div class="flex items-center justify-between pt-1">
+                <span class="text-xs font-semibold text-slate-600">${evalRes.schedule.value}</span>
+                <button type="button" data-routine-step="schedule" data-delta="0" class="px-3 py-1 rounded-full bg-white hover:bg-orange-50 border border-slate-200 text-[11px] font-semibold text-slate-800 transition-colors">
+                  Toggle
+                </button>
+              </div>
+            </div>
+          `;
+
+          grid.querySelectorAll('[data-routine-step]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const key = btn.getAttribute('data-routine-step');
+              const delta = Number(btn.getAttribute('data-delta'));
+              adjustRoutine(key, delta);
+            });
+          });
+        }
+
+        // Focus Flow Check-In Controls
+        const scoreBadge = document.getElementById('routineScoreBadge');
+        if (scoreBadge) {
+          scoreBadge.textContent = `${evalRes.score}/4 on target`;
+          scoreBadge.className = `px-3 py-1 rounded-full text-xs font-bold ${badgeToneClass(evalRes.score >= 3)}`;
+        }
+        const sleepSlider = document.getElementById('flowSleepSlider');
+        const studySlider = document.getElementById('flowStudySlider');
+        const socialSlider = document.getElementById('flowSocialSlider');
+        const schedToggle = document.getElementById('flowScheduleToggle');
+        if (sleepSlider) sleepSlider.value = log.sleepHours;
+        if (studySlider) studySlider.value = log.studyHours;
+        if (socialSlider) socialSlider.value = log.socialMediaMins;
+        if (schedToggle) {
+          schedToggle.setAttribute('aria-checked', String(evalRes.schedule.ok));
+          schedToggle.textContent = evalRes.schedule.shortBadge;
+          schedToggle.className = `px-3 py-1.5 rounded-full text-[11px] font-bold hover:opacity-90 transition-all shrink-0 ${badgeToneClass(evalRes.schedule.ok)}`;
+        }
+        setStatusBadge('flowSleepBadge', evalRes.sleep.shortBadge, evalRes.sleep.ok);
+        setStatusBadge('flowStudyBadge', evalRes.study.shortBadge, evalRes.study.ok);
+        setStatusBadge('flowSocialBadge', evalRes.social.shortBadge, evalRes.social.ok);
+
+        // Insights & Guide Guideline Cards
+        setStatusBadge('guideSleepStatus', evalRes.sleep.shortBadge, evalRes.sleep.ok);
+        setStatusBadge('guideStudyStatus', evalRes.study.shortBadge, evalRes.study.ok);
+        setStatusBadge('guideSocialStatus', evalRes.social.shortBadge, evalRes.social.ok);
+        setStatusBadge('guideScheduleStatus', evalRes.schedule.shortBadge, evalRes.schedule.ok);
+        const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+        setTxt('guideSleepReadout', evalRes.sleep.value);
+        setTxt('guideStudyReadout', evalRes.study.value);
+        setTxt('guideSocialReadout', evalRes.social.value);
+        setTxt('guideScheduleReadout', evalRes.schedule.value);
+      }
+
+      document.getElementById('overviewOpenGuideBtn').addEventListener('click', () => switchPage('Insights & Guide'));
+      document.getElementById('jumpToFocusFlowBtn').addEventListener('click', () => switchPage('Focus Flow'));
+
+      document.getElementById('flowSleepSlider').addEventListener('input', (e) => {
+        getAccount().routineLog.sleepHours = Number(e.target.value);
+        saveAppState();
+        renderRoutineWidgets();
+      });
+      document.getElementById('flowStudySlider').addEventListener('input', (e) => {
+        getAccount().routineLog.studyHours = Number(e.target.value);
+        saveAppState();
+        renderRoutineWidgets();
+      });
+      document.getElementById('flowSocialSlider').addEventListener('input', (e) => {
+        getAccount().routineLog.socialMediaMins = Number(e.target.value);
+        saveAppState();
+        renderRoutineWidgets();
+      });
+      document.getElementById('flowScheduleToggle').addEventListener('click', () => {
+        adjustRoutine('schedule', 0);
+      });
+
+      function renderChecklist() {
+        const acc = getAccount();
+        const container = document.getElementById('optimizationChecklist');
+        if (!container) return;
+        container.innerHTML = '';
+
+        const total = acc.checklist.length;
+        const doneCount = acc.checklist.filter(item => item.done).length;
+        const pct = total === 0 ? 0 : Math.round((doneCount / total) * 100);
+        document.getElementById('checklistProgressBadge').textContent = `${doneCount}/${total}`;
+        document.getElementById('checklistProgressBar').style.width = `${pct}%`;
+
+        acc.checklist.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = `p-3 rounded-2xl border flex items-start justify-between gap-3 transition-all ${
+            item.done ? 'bg-brand-greenSoft/55 border-emerald-200' : 'bg-slate-50/80 border-slate-100'
+          }`;
+          row.innerHTML = `
+            <div class="flex items-start gap-3 min-w-0">
+              <button type="button" class="cl-toggle mt-0.5 w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 transition-colors ${
+                item.done ? 'bg-brand-green border-brand-green text-white' : 'border-slate-300 bg-white'
+              }">
+                ${item.done ? '<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+              </button>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-xs font-bold ${item.done ? 'line-through text-emerald-900' : 'text-slate-900'}">${escapeHtml(item.title)}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-white text-[10px] font-semibold text-brand-orangeDark border border-orange-100">${escapeHtml(item.pillar || 'Custom')}</span>
+                </div>
+                ${item.detail ? `<p class="text-[11px] text-slate-500 mt-0.5 leading-relaxed">${escapeHtml(item.detail)}</p>` : ''}
+              </div>
+            </div>
+            <button type="button" title="Remove step" class="cl-del text-slate-300 hover:text-rose-500 text-sm leading-none px-1 shrink-0">&times;</button>
+          `;
+          row.querySelector('.cl-toggle').addEventListener('click', () => {
+            item.done = !item.done;
+            saveAppState();
+            renderChecklist();
+          });
+          row.querySelector('.cl-del').addEventListener('click', () => {
+            acc.checklist = acc.checklist.filter(c => c.id !== item.id);
+            saveAppState();
+            renderChecklist();
+          });
+          container.appendChild(row);
+        });
+      }
+
+      document.getElementById('addChecklistForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('newChecklistInput');
+        const title = input.value.trim();
+        if (!title) return;
+        getAccount().checklist.push({
+          id: 'c_' + Date.now(),
+          pillar: 'Custom',
+          title,
+          detail: '',
+          done: false,
+        });
+        input.value = '';
+        saveAppState();
+        renderChecklist();
+        showToast('Added step to optimization checklist');
+      });
+
+      document.getElementById('resetChecklistBtn').addEventListener('click', () => {
+        const acc = getAccount();
+        acc.checklist.forEach(c => { c.done = false; });
+        saveAppState();
+        renderChecklist();
+        showToast('Checklist reset for a fresh day');
+      });
+
+      function renderPlaceholders() {
+        const ph = persisted.reportPlaceholders || DEFAULT_REPORT_PLACEHOLDERS;
+        document.querySelectorAll('[data-placeholder]').forEach((el) => {
+          const key = el.getAttribute('data-placeholder');
+          if (Object.prototype.hasOwnProperty.call(ph, key)) {
+            el.textContent = ph[key];
+          }
+        });
+
+        const repoSlot = document.getElementById('githubRepoSlot');
+        if (repoSlot) {
+          const urlVal = (ph.githubUrl || '').trim();
+          if (/^https?:\/\/\S+$/i.test(urlVal)) {
+            repoSlot.innerHTML = `<a href="${escapeHtml(urlVal)}" target="_blank" rel="noopener noreferrer" class="text-brand-orange hover:underline">${escapeHtml(urlVal)} &nearr;</a>`;
+          } else {
+            repoSlot.textContent = urlVal || '[URL]';
+          }
+        }
+      }
+
+      const placeholdersModal = document.getElementById('placeholdersModal');
+      function openPlaceholdersModal() {
+        const ph = persisted.reportPlaceholders || DEFAULT_REPORT_PLACEHOLDERS;
+        document.getElementById('phSampleSizeN').value = ph.sampleSizeN;
+        document.getElementById('phScheduleStressOutcome').value = ph.scheduleStressOutcome;
+        document.getElementById('phPeerFeedback').value = ph.peerFeedbackSummary;
+        document.getElementById('phTakeaway1').value = ph.takeaway1;
+        document.getElementById('phTakeaway2').value = ph.takeaway2;
+        document.getElementById('phTakeaway3').value = ph.takeaway3;
+        document.getElementById('phGithubUrl').value = ph.githubUrl;
+        document.getElementById('phSupplementary').value = ph.supplementaryNote;
+        placeholdersModal.classList.remove('hidden');
+        placeholdersModal.classList.add('flex');
+      }
+      function closePlaceholdersModal() {
+        placeholdersModal.classList.add('hidden');
+        placeholdersModal.classList.remove('flex');
+      }
+
+      document.getElementById('openPlaceholdersBtn').addEventListener('click', openPlaceholdersModal);
+      document.querySelectorAll('.edit-placeholder-trigger').forEach(btn => {
+        btn.addEventListener('click', openPlaceholdersModal);
+      });
+      document.getElementById('closePlaceholdersModal').addEventListener('click', closePlaceholdersModal);
+      document.getElementById('cancelPlaceholdersBtn').addEventListener('click', closePlaceholdersModal);
+      placeholdersModal.addEventListener('click', (e) => { if (e.target === placeholdersModal) closePlaceholdersModal(); });
+
+      document.getElementById('placeholdersForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        persisted.reportPlaceholders = {
+          sampleSizeN: document.getElementById('phSampleSizeN').value.trim() || DEFAULT_REPORT_PLACEHOLDERS.sampleSizeN,
+          scheduleStressOutcome: document.getElementById('phScheduleStressOutcome').value || DEFAULT_REPORT_PLACEHOLDERS.scheduleStressOutcome,
+          peerFeedbackSummary: document.getElementById('phPeerFeedback').value.trim() || DEFAULT_REPORT_PLACEHOLDERS.peerFeedbackSummary,
+          takeaway1: document.getElementById('phTakeaway1').value.trim() || DEFAULT_REPORT_PLACEHOLDERS.takeaway1,
+          takeaway2: document.getElementById('phTakeaway2').value.trim() || DEFAULT_REPORT_PLACEHOLDERS.takeaway2,
+          takeaway3: document.getElementById('phTakeaway3').value.trim() || DEFAULT_REPORT_PLACEHOLDERS.takeaway3,
+          githubUrl: document.getElementById('phGithubUrl').value.trim() || DEFAULT_REPORT_PLACEHOLDERS.githubUrl,
+          supplementaryNote: document.getElementById('phSupplementary').value.trim() || DEFAULT_REPORT_PLACEHOLDERS.supplementaryNote,
+        };
+        saveAppState();
+        renderPlaceholders();
+        closePlaceholdersModal();
+        showToast('Updated report placeholders');
+      });
+
+      document.getElementById('resetPlaceholdersBtn').addEventListener('click', () => {
+        persisted.reportPlaceholders = Object.assign({}, DEFAULT_REPORT_PLACEHOLDERS);
+        saveAppState();
+        renderPlaceholders();
+        openPlaceholdersModal();
+        showToast('Restored clean placeholders');
+      });
+
+      function renderQuestionnaire() {
+        const list = document.getElementById('questionnaireList');
+        const queryEl = document.getElementById('questionnaireSearchInput');
+        if (!list) return;
+        const query = queryEl ? queryEl.value.trim().toLowerCase() : '';
+        const filtered = QUESTIONNAIRE_ITEMS.filter(item =>
+          item.code.toLowerCase().includes(query) ||
+          item.question.toLowerCase().includes(query) ||
+          item.scale.toLowerCase().includes(query)
+        );
+        if (filtered.length === 0) {
+          list.innerHTML = `<p class="col-span-2 text-xs text-slate-400 text-center py-8">No matching survey questions.</p>`;
+          return;
+        }
+        list.innerHTML = filtered.map(item => `
+          <div class="p-3 rounded-2xl bg-slate-50/80 border border-slate-100">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="px-2 py-0.5 rounded-full bg-orange-50 text-brand-orangeDark text-[10px] font-bold">${escapeHtml(item.code)}</span>
+              <span class="text-[10px] font-medium text-slate-400 truncate">${escapeHtml(item.scale)}</span>
+            </div>
+            <p class="text-xs font-semibold text-slate-800 leading-snug">${escapeHtml(item.question)}</p>
+          </div>
+        `).join('');
+      }
+      document.getElementById('questionnaireSearchInput').addEventListener('input', renderQuestionnaire);
+
+      // ==========================================
       // 10. NAVIGATION, FOCUS MOOD & NOTIFICATIONS
       // ==========================================
       function switchPage(pageName) {
@@ -2333,6 +3305,10 @@
         renderBlockList();
         renderNotes();
         renderHabits();
+        renderRoutineWidgets();
+        renderChecklist();
+        renderPlaceholders();
+        renderQuestionnaire();
         renderBuddies();
         renderBuddyChat();
         renderNotifications();
